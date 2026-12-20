@@ -53,6 +53,31 @@ Two separate jobs here, and they need different machines: **writing and running 
 
 Write and debug the pipeline in a codespace. When it is time to generate images, run that step on Kaggle or Colab, save the results back to the repo or storage, then return to the codespace to assemble the video. That keeps the free monthly allowance from disappearing into a single render.
 
+## Visual generator candidate: Agnes Video Generator
+
+Repo: [lcy362/agnes-video-generator](https://github.com/lcy362/agnes-video-generator) — MIT licence, free and open source, third-party project.
+
+What it is: a free AI video generator that makes 4–12 second, 720P clips from text or images. It can also build multi-shot stories with narration and subtitles. It supports image-to-video, first/last frame, several aspect ratios (9:16, 16:9, 3:4 and more), and a checkpoint resume so a failed run can continue.
+
+Why it fits our plan:
+
+- **No GPU needed.** All model work happens on the Agnes AI service; the app itself runs on a normal machine. It can therefore run inside a codespace or on a laptop.
+- **Free.** One free API key from platform.agnes-ai.com, no subscription, no watermark added by the app.
+- **Fits step 4 of our plan.** We give it one prompt per shot and get a clip back. Our pipeline then cuts the clips to the beat in step 5.
+
+Ways to run it:
+
+- **Web version** — open video.lichuanyang.top and generate in the browser. No install, no key needed. Good for trying the look.
+- **Self-hosted** — `npx free-short-video`, Docker, or `start.sh`. Gives a local web page on port 8765.
+- **Agent skill** — an optional add-on that lets an AI agent install and run it. We do not need this; our own pipeline will call it instead.
+
+Things to check before we commit to it:
+
+- **Free queue can be busy.** The service is shared and free, so a wait is normal. The project has retry and long-task modes for this.
+- **9:16 clips have a known rotation defect** on the 2.5-series models. 16:9 and 3:4 are safe. This matters if we want vertical videos for Shorts or Reels — test it first.
+- **Call the local service from our code.** The self-hosted app has an HTTP API on localhost:8765, so the pipeline can send prompts and poll for progress without the web page.
+- **Licence of outputs.** The app is MIT, but the model is a third-party service. Check its terms before using output commercially.
+
 ## Open questions
 
 - What kind of music, and roughly how long are the tracks?
